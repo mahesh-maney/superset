@@ -16,19 +16,17 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useHistory, useParams } from 'react-router-dom';
 import { t } from '@apache-superset/core/translation';
 import {
   DatasourceType,
   ensureIsArray,
-  JsonObject,
   QueryFormData,
 } from '@superset-ui/core';
 import { css, styled, useTheme } from '@apache-superset/core/theme';
 import { GenericDataType } from '@apache-superset/core/common';
-import { Button, EmptyState, Loading } from '@superset-ui/core/components';
-import { Icons } from '@superset-ui/core/components';
+import { Button, EmptyState, Icons, Loading } from '@superset-ui/core/components';
 import Table, {
   ColumnsType,
   TableSize,
@@ -92,13 +90,6 @@ const SubTitle = styled.p`
   margin: 0 0 ${({ theme }) => theme.sizeUnit * 3}px;
   font-size: ${({ theme }) => theme.typography.sizes.s}px;
   color: ${({ theme }) => theme.colors.grayscale.base};
-`;
-
-const ClickableRow = css`
-  cursor: pointer;
-  &:hover td {
-    background: #e6f4ff !important;
-  }
 `;
 
 export default function DrillDown() {
@@ -308,7 +299,7 @@ export default function DrillDown() {
     );
   }
 
-  let content: React.ReactNode;
+  let content: ReactNode;
 
   if (responseError) {
     content = (

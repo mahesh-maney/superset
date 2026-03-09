@@ -16,13 +16,12 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import { t } from '@apache-superset/core/translation';
 import { SupersetClient } from '@superset-ui/core';
 import { css, styled } from '@apache-superset/core/theme';
-import { Button, EmptyState, Loading } from '@superset-ui/core/components';
-import { Icons } from '@superset-ui/core/components';
+import { Button, EmptyState, Icons, Loading } from '@superset-ui/core/components';
 
 type DataRow = Record<string, unknown>;
 
@@ -89,9 +88,12 @@ const KVTable = styled.table`
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 `;
 
-const KVRow = styled.tr<{ odd: boolean }>`
-  background: ${({ theme, odd }) =>
-    odd ? theme.colors.grayscale.light4 : theme.colors.grayscale.light5};
+// Use a data attribute to avoid forwarding custom props to the DOM <tr> element
+const KVRow = styled.tr<{ 'data-odd': string }>`
+  background: ${({ theme, ...rest }) =>
+    rest['data-odd'] === 'true'
+      ? theme.colors.grayscale.light4
+      : theme.colors.grayscale.light5};
 `;
 
 const KVKey = styled.td`
@@ -129,7 +131,7 @@ const ApiErrorBanner = styled.div`
   color: ${({ theme }) => theme.colors.grayscale.dark2};
 `;
 
-function renderValue(value: unknown): React.ReactNode {
+function renderValue(value: unknown): ReactNode {
   if (value === null || value === undefined) {
     return <NullBadge>{t('null')}</NullBadge>;
   }
@@ -167,11 +169,11 @@ function KeyValueTable({
 
   return (
     <Section>
-      <SectionTitle>{title}</SectionTitle>
+      {title && <SectionTitle>{title}</SectionTitle>}
       <KVTable>
         <tbody>
           {entries.map(([key, value], idx) => (
-            <KVRow key={key} odd={idx % 2 === 0}>
+            <KVRow key={key} data-odd={String(idx % 2 === 0)}>
               <KVKey>{key}</KVKey>
               <KVValue>{renderValue(value)}</KVValue>
             </KVRow>

@@ -732,9 +732,7 @@ const Chart = (props: ChartProps) => {
             handleChartAreaClick();
           }
         }}
-        css={{
-          cursor: editMode ? 'default' : 'pointer',
-        }}
+        style={{ cursor: editMode ? 'default' : 'pointer' }}
       >
         {isLoading && !suppressLoadingSpinner && (
           <ChartOverlay
