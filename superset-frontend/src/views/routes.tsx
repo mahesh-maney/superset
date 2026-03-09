@@ -187,6 +187,15 @@ const RedirectWarning = lazy(
     ),
 );
 
+const DrillDown = lazy(
+  () => import(/* webpackChunkName: "DrillDown" */ 'src/pages/DrillDown'),
+);
+
+const RecordDetail = lazy(
+  () =>
+    import(/* webpackChunkName: "RecordDetail" */ 'src/pages/RecordDetail'),
+);
+
 type Routes = {
   path: string;
   Component: ComponentType;
@@ -195,6 +204,14 @@ type Routes = {
 }[];
 
 export const routes: Routes = [
+  {
+    path: '/drilldown/:chartId',
+    Component: DrillDown,
+  },
+  {
+    path: '/record-detail',
+    Component: RecordDetail,
+  },
   {
     path: '/redirect/',
     Component: RedirectWarning,

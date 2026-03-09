@@ -24,6 +24,7 @@ import { t } from '@apache-superset/core/translation';
 import { debounce } from 'lodash';
 import { bindActionCreators } from 'redux';
 import { useDispatch, useSelector } from 'react-redux';
+import { useHistory } from 'react-router-dom';
 
 import { exportChart } from 'src/explore/exploreUtils';
 import ChartContainer from 'src/components/Chart/ChartContainer';
@@ -155,6 +156,7 @@ const createOwnStateWithChartState = (
 
 const Chart = (props: ChartProps) => {
   const dispatch = useDispatch();
+  const history = useHistory();
   const descriptionRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
 
@@ -618,6 +620,16 @@ const Chart = (props: ChartProps) => {
     boundActionCreators.logEvent,
   ]);
 
+  // Navigate to the full-page drill-down table when the chart area is clicked.
+  // In edit mode, clicks are used for drag-and-drop so we skip navigation.
+  const handleChartAreaClick = useCallback(() => {
+    if (editMode) return;
+    sessionStorage.setItem('drilldown_formdata', JSON.stringify(formData));
+    sessionStorage.setItem('drilldown_chartname', sliceSliceName || '');
+    sessionStorage.setItem('drilldown_dashboardid', String(props.dashboardId));
+    history.push(`/drilldown/${props.id}`);
+  }, [editMode, formData, sliceSliceName, props.dashboardId, props.id, history]);
+
   if (!chart || (slice as unknown) === EMPTY_OBJECT) {
     return <MissingChart height={getChartHeight()} />;
   }
@@ -712,6 +724,17 @@ const Chart = (props: ChartProps) => {
       <ChartWrapper
         className={cx('dashboard-chart')}
         aria-label={slice.description}
+        onClick={handleChartAreaClick}
+        role="button"
+        tabIndex={editMode ? -1 : 0}
+        onKeyDown={e => {
+          if (!editMode && (e.key === 'Enter' || e.key === ' ')) {
+            handleChartAreaClick();
+          }
+        }}
+        css={{
+          cursor: editMode ? 'default' : 'pointer',
+        }}
       >
         {isLoading && !suppressLoadingSpinner && (
           <ChartOverlay
