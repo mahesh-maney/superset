@@ -1,0 +1,20 @@
+# AppSecOps dashboard override for docker-compose-image-tag.yml
+# Mounts the local superset/examples directory into the container so the
+# AppSecOps example (datasets, charts, dashboard, parquet data) is available
+# when superset-init loads examples on startup.
+#
+# Usage:
+#   docker compose -f docker-compose-image-tag.yml -f docker-compose-appsecops.yml up -d
+
+services:
+  superset:
+    volumes:
+      - ./superset/examples/appsecops:/app/superset/examples/appsecops
+
+  superset-init:
+    volumes:
+      - ./superset/examples/appsecops:/app/superset/examples/appsecops
+
+  superset-worker:
+    volumes:
+      - ./superset/examples/appsecops:/app/superset/examples/appsecops

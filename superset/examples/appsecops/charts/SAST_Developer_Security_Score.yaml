@@ -1,0 +1,55 @@
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+cache_timeout: null
+certification_details: null
+certified_by: null
+dataset_uuid: a1b2c3d4-e5f6-7891-abcd-ef1234560005
+description: Developer security score = resolved vulnerabilities / introduced vulnerabilities
+params:
+  adhoc_filters: []
+  color_scheme: supersetColors
+  datasource: examples__table
+  extra_form_data: {}
+  groupby:
+  - developer
+  metrics:
+  - aggregate: AVG
+    column:
+      column_name: security_score
+      is_dttm: false
+      type: DOUBLE PRECISION
+    expressionType: SIMPLE
+    hasCustomLabel: true
+    isNew: false
+    label: Security Score
+    optionName: metric_score
+    sqlExpression: null
+  orientation: vertical
+  rich_tooltip: true
+  row_limit: 20
+  show_legend: false
+  slice_id: 9008
+  sort_bars: true
+  viz_type: echarts_timeseries_bar
+  x_axis_title: Developer
+  y_axis_format: ',.2f'
+  y_axis_title: Security Score
+query_context: null
+slice_name: Developer Security Score
+uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560008
+version: 1.0.0
+viz_type: echarts_timeseries_bar

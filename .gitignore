@@ -137,3 +137,27 @@ PROJECT.md
 oxc-custom-build/
 *.code-workspace
 *.duckdb
+
+# Auto-added safety ignores
+.DS_Store
+node_modules/
+venv/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+*.log
+*.zip
+*.tar
+*.gz
+*.7z
+dist/
+build/
+coverage/
+tmp/
+.cache/
+__pycache__/

@@ -1,0 +1,139 @@
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+always_filter_main_dttm: false
+cache_timeout: null
+catalog: null
+columns:
+- column_name: scan_date
+  description: Date the DAST scan was performed
+  filterable: true
+  groupby: true
+  is_dttm: true
+  type: TIMESTAMP WITHOUT TIME ZONE
+- column_name: endpoint
+  description: Endpoint URL path
+  filterable: true
+  groupby: true
+  is_dttm: false
+  type: TEXT
+- column_name: endpoint_type
+  description: Endpoint type (API, Web, Admin)
+  filterable: true
+  groupby: true
+  is_dttm: false
+  type: TEXT
+- column_name: endpoint_scope
+  description: Scope (External, Internal)
+  filterable: true
+  groupby: true
+  is_dttm: false
+  type: TEXT
+- column_name: severity
+  description: Vulnerability severity
+  filterable: true
+  groupby: true
+  is_dttm: false
+  type: TEXT
+- column_name: owasp_category
+  description: OWASP Top 10 category
+  filterable: true
+  groupby: true
+  is_dttm: false
+  type: TEXT
+- column_name: vuln_type
+  description: Vulnerability type
+  filterable: true
+  groupby: true
+  is_dttm: false
+  type: TEXT
+- column_name: status
+  description: Confirmed / Potential / False Positive
+  filterable: true
+  groupby: true
+  is_dttm: false
+  type: TEXT
+- column_name: age_days
+  description: Days the finding has been open
+  filterable: true
+  groupby: false
+  is_dttm: false
+  type: BIGINT
+- column_name: attack_category
+  description: Attack category (Injection, Auth, Access Control, Misconfiguration)
+  filterable: true
+  groupby: true
+  is_dttm: false
+  type: TEXT
+- column_name: country
+  description: Country of attack origin
+  filterable: true
+  groupby: true
+  is_dttm: false
+  type: TEXT
+- column_name: latitude
+  description: Latitude coordinate
+  filterable: false
+  groupby: false
+  is_dttm: false
+  type: DOUBLE PRECISION
+- column_name: longitude
+  description: Longitude coordinate
+  filterable: false
+  groupby: false
+  is_dttm: false
+  type: DOUBLE PRECISION
+- column_name: is_authenticated
+  description: Whether the scan was authenticated
+  filterable: true
+  groupby: true
+  is_dttm: false
+  type: BOOLEAN
+- column_name: payloads_tested
+  description: Number of payloads tested
+  filterable: false
+  groupby: false
+  is_dttm: false
+  type: BIGINT
+- column_name: exploit_successful
+  description: Whether exploit was successful
+  filterable: true
+  groupby: true
+  is_dttm: false
+  type: BOOLEAN
+data_file: appsecops_dast.parquet
+database_uuid: a2dc77af-e654-49bb-b321-40f6b559a1ee
+description: DAST (Dynamic Application Security Testing) vulnerability findings
+filter_select_enabled: true
+main_dttm_col: scan_date
+metrics:
+- expression: COUNT(*)
+  metric_name: count
+  metric_type: count
+  verbose_name: COUNT(*)
+- expression: (SUM(CASE WHEN severity = 'Critical' THEN 10 ELSE 0 END) + SUM(CASE WHEN severity = 'High' THEN 5 ELSE 0 END) + SUM(CASE WHEN severity = 'Medium' THEN 2 ELSE 0 END) + SUM(CASE WHEN severity = 'Low' THEN 1 ELSE 0 END))
+  metric_name: risk_score
+  metric_type: null
+  verbose_name: Risk Score
+- expression: (SUM(CASE WHEN exploit_successful = 1 THEN 1 ELSE 0 END) * 100.0 / COUNT(*))
+  metric_name: attack_success_rate
+  metric_type: null
+  verbose_name: Attack Success Rate (%)
+normalize_columns: false
+schema: null
+table_name: appsecops_dast
+uuid: a1b2c3d4-e5f6-7891-abcd-ef1234560003
+version: 1.0.0

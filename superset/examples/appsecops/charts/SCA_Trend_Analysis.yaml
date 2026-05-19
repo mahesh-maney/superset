@@ -1,0 +1,78 @@
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+cache_timeout: null
+certification_details: null
+certified_by: null
+dataset_uuid: a1b2c3d4-e5f6-7891-abcd-ef1234560004
+description: Monthly SCA vulnerability trend showing security improvement over time
+params:
+  adhoc_filters:
+  - clause: WHERE
+    comparator: No filter
+    expressionType: SIMPLE
+    operator: TEMPORAL_RANGE
+    subject: scan_date
+  - clause: WHERE
+    comparator: SCA
+    expressionType: SIMPLE
+    operator: ==
+    subject: scan_type
+  annotation_layers: []
+  color_scheme: supersetColors
+  datasource: examples__table
+  extra_form_data: {}
+  legendOrientation: top
+  legendType: scroll
+  metrics:
+  - aggregate: SUM
+    column:
+      column_name: total
+      is_dttm: false
+      type: BIGINT
+    expressionType: SIMPLE
+    hasCustomLabel: true
+    isNew: false
+    label: Total Vulnerabilities
+    optionName: metric_total
+    sqlExpression: null
+  - aggregate: SUM
+    column:
+      column_name: risk_score
+      is_dttm: false
+      type: BIGINT
+    expressionType: SIMPLE
+    hasCustomLabel: true
+    isNew: false
+    label: Risk Score
+    optionName: metric_risk
+    sqlExpression: null
+  rich_tooltip: true
+  row_limit: 10000
+  seriesType: line
+  show_legend: true
+  slice_id: 9014
+  time_grain_sqla: P1M
+  tooltipTimeFormat: smart_date
+  viz_type: echarts_timeseries_line
+  x_axis: scan_date
+  x_axis_time_format: smart_date
+  y_axis_format: SMART_NUMBER
+query_context: null
+slice_name: SCA Trend Analytics
+uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560014
+version: 1.0.0
+viz_type: echarts_timeseries_line

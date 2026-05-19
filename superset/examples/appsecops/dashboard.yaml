@@ -1,0 +1,680 @@
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+certification_details: ''
+certified_by: ''
+css: ''
+dashboard_title: AppSecOps Dashboard
+description: Comprehensive Application Security Operations dashboard covering SAST, SCA, and DAST findings with risk scoring, trend analysis, and compliance mapping.
+metadata:
+  color_scheme: supersetColors
+  cross_filters_enabled: true
+  default_filters: '{}'
+  expanded_slices: {}
+  label_colors:
+    Critical: '#E04355'
+    High: '#FF7F44'
+    Medium: '#FCC700'
+    Low: '#5AC189'
+    SAST: '#1FA8C9'
+    SCA: '#454E7C'
+    DAST: '#FF7F44'
+  map_label_colors: {}
+  native_filter_configuration:
+  - cascadeParentIds: []
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9004
+    - 9005
+    - 9006
+    - 9007
+    - 9008
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-appsecops-severity
+    name: Severity
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    targets:
+    - column:
+        name: severity
+      datasetUuid: a1b2c3d4-e5f6-7891-abcd-ef1234560001
+    type: NATIVE_FILTER
+  - cascadeParentIds: []
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9004
+    - 9005
+    - 9006
+    - 9007
+    - 9008
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-appsecops-application
+    name: Application
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    targets:
+    - column:
+        name: application
+      datasetUuid: a1b2c3d4-e5f6-7891-abcd-ef1234560001
+    type: NATIVE_FILTER
+  refresh_frequency: 0
+  timed_refresh_immune_slices: []
+position:
+  DASHBOARD_VERSION_KEY: v2
+
+  ROOT_ID:
+    children:
+    - TABS-appsecops-main
+    id: ROOT_ID
+    type: ROOT
+
+  HEADER_ID:
+    id: HEADER_ID
+    meta:
+      text: AppSecOps Dashboard
+    type: HEADER
+
+  TABS-appsecops-main:
+    children:
+    - TAB-sast
+    - TAB-sca
+    - TAB-dast
+    id: TABS-appsecops-main
+    meta: {}
+    parents:
+    - ROOT_ID
+    type: TABS
+
+  # ─── SAST TAB ─────────────────────────────────────────────────────────────
+  TAB-sast:
+    children:
+    - ROW-sast-kpi
+    - ROW-sast-charts1
+    - ROW-sast-charts2
+    - ROW-sast-charts3
+    id: TAB-sast
+    meta:
+      text: SAST
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    type: TAB
+
+  ROW-sast-kpi:
+    children:
+    - CHART-sast-vuln-dist
+    - CHART-sast-risk-score
+    id: ROW-sast-kpi
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sast
+    type: ROW
+
+  CHART-sast-vuln-dist:
+    children: []
+    id: CHART-sast-vuln-dist
+    meta:
+      chartId: 9001
+      height: 40
+      sliceName: SAST Vulnerability Distribution
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560001
+      width: 4
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sast
+    - ROW-sast-kpi
+    type: CHART
+
+  CHART-sast-risk-score:
+    children: []
+    id: CHART-sast-risk-score
+    meta:
+      chartId: 9002
+      height: 40
+      sliceName: SAST Risk Score
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560002
+      width: 4
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sast
+    - ROW-sast-kpi
+    type: CHART
+
+  ROW-sast-charts1:
+    children:
+    - CHART-sast-owasp
+    - CHART-sast-cwe
+    id: ROW-sast-charts1
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sast
+    type: ROW
+
+  CHART-sast-owasp:
+    children: []
+    id: CHART-sast-owasp
+    meta:
+      chartId: 9003
+      height: 40
+      sliceName: SAST OWASP Top 10 Mapping
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560003
+      width: 6
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sast
+    - ROW-sast-charts1
+    type: CHART
+
+  CHART-sast-cwe:
+    children: []
+    id: CHART-sast-cwe
+    meta:
+      chartId: 9004
+      height: 40
+      sliceName: SAST CWE Distribution
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560004
+      width: 6
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sast
+    - ROW-sast-charts1
+    type: CHART
+
+  ROW-sast-charts2:
+    children:
+    - CHART-sast-trend
+    - CHART-sast-debt
+    id: ROW-sast-charts2
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sast
+    type: ROW
+
+  CHART-sast-trend:
+    children: []
+    id: CHART-sast-trend
+    meta:
+      chartId: 9005
+      height: 40
+      sliceName: SAST Trend Analysis
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560005
+      width: 6
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sast
+    - ROW-sast-charts2
+    type: CHART
+
+  CHART-sast-debt:
+    children: []
+    id: CHART-sast-debt
+    meta:
+      chartId: 9006
+      height: 40
+      sliceName: SAST Security Debt (Open by Severity)
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560006
+      width: 6
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sast
+    - ROW-sast-charts2
+    type: CHART
+
+  ROW-sast-charts3:
+    children:
+    - CHART-sast-risk-app
+    - CHART-sast-dev-score
+    id: ROW-sast-charts3
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sast
+    type: ROW
+
+  CHART-sast-risk-app:
+    children: []
+    id: CHART-sast-risk-app
+    meta:
+      chartId: 9007
+      height: 40
+      sliceName: SAST Risk by Application
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560007
+      width: 6
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sast
+    - ROW-sast-charts3
+    type: CHART
+
+  CHART-sast-dev-score:
+    children: []
+    id: CHART-sast-dev-score
+    meta:
+      chartId: 9008
+      height: 40
+      sliceName: Developer Security Score
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560008
+      width: 6
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sast
+    - ROW-sast-charts3
+    type: CHART
+
+  # ─── SCA TAB ──────────────────────────────────────────────────────────────
+  TAB-sca:
+    children:
+    - ROW-sca-kpi
+    - ROW-sca-charts1
+    - ROW-sca-charts2
+    id: TAB-sca
+    meta:
+      text: SCA
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    type: TAB
+
+  ROW-sca-kpi:
+    children:
+    - CHART-sca-vuln-dist
+    - CHART-sca-risk-score
+    - CHART-sca-license-risk
+    id: ROW-sca-kpi
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sca
+    type: ROW
+
+  CHART-sca-vuln-dist:
+    children: []
+    id: CHART-sca-vuln-dist
+    meta:
+      chartId: 9009
+      height: 40
+      sliceName: SCA Vulnerability Distribution
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560009
+      width: 4
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sca
+    - ROW-sca-kpi
+    type: CHART
+
+  CHART-sca-risk-score:
+    children: []
+    id: CHART-sca-risk-score
+    meta:
+      chartId: 9010
+      height: 40
+      sliceName: SCA Risk Score
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560010
+      width: 4
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sca
+    - ROW-sca-kpi
+    type: CHART
+
+  CHART-sca-license-risk:
+    children: []
+    id: CHART-sca-license-risk
+    meta:
+      chartId: 9012
+      height: 40
+      sliceName: SCA License Risk Distribution
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560012
+      width: 4
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sca
+    - ROW-sca-kpi
+    type: CHART
+
+  ROW-sca-charts1:
+    children:
+    - CHART-sca-dep-fresh
+    - CHART-sca-hotspots
+    id: ROW-sca-charts1
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sca
+    type: ROW
+
+  CHART-sca-dep-fresh:
+    children: []
+    id: CHART-sca-dep-fresh
+    meta:
+      chartId: 9011
+      height: 40
+      sliceName: SCA Dependency Freshness
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560011
+      width: 4
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sca
+    - ROW-sca-charts1
+    type: CHART
+
+  CHART-sca-hotspots:
+    children: []
+    id: CHART-sca-hotspots
+    meta:
+      chartId: 9013
+      height: 40
+      sliceName: SCA Dependency Hotspots
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560013
+      width: 8
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sca
+    - ROW-sca-charts1
+    type: CHART
+
+  ROW-sca-charts2:
+    children:
+    - CHART-sca-trend
+    - CHART-sca-supply-chain
+    id: ROW-sca-charts2
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sca
+    type: ROW
+
+  CHART-sca-trend:
+    children: []
+    id: CHART-sca-trend
+    meta:
+      chartId: 9014
+      height: 40
+      sliceName: SCA Trend Analytics
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560014
+      width: 8
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sca
+    - ROW-sca-charts2
+    type: CHART
+
+  CHART-sca-supply-chain:
+    children: []
+    id: CHART-sca-supply-chain
+    meta:
+      chartId: 9015
+      height: 40
+      sliceName: SCA Supply Chain Risk Indicators
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560015
+      width: 4
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-sca
+    - ROW-sca-charts2
+    type: CHART
+
+  # ─── DAST TAB ─────────────────────────────────────────────────────────────
+  TAB-dast:
+    children:
+    - ROW-dast-kpi
+    - ROW-dast-charts1
+    - ROW-dast-charts2
+    - ROW-dast-charts3
+    id: TAB-dast
+    meta:
+      text: DAST
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    type: TAB
+
+  ROW-dast-kpi:
+    children:
+    - CHART-dast-vuln-dist
+    - CHART-dast-risk-score
+    id: ROW-dast-kpi
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-dast
+    type: ROW
+
+  CHART-dast-vuln-dist:
+    children: []
+    id: CHART-dast-vuln-dist
+    meta:
+      chartId: 9016
+      height: 40
+      sliceName: DAST Vulnerability Distribution
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560016
+      width: 4
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-dast
+    - ROW-dast-kpi
+    type: CHART
+
+  CHART-dast-risk-score:
+    children: []
+    id: CHART-dast-risk-score
+    meta:
+      chartId: 9017
+      height: 40
+      sliceName: DAST Risk Score
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560017
+      width: 4
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-dast
+    - ROW-dast-kpi
+    type: CHART
+
+  ROW-dast-charts1:
+    children:
+    - CHART-dast-owasp
+    - CHART-dast-attack-cat
+    id: ROW-dast-charts1
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-dast
+    type: ROW
+
+  CHART-dast-owasp:
+    children: []
+    id: CHART-dast-owasp
+    meta:
+      chartId: 9018
+      height: 40
+      sliceName: DAST OWASP Top 10 Mapping
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560018
+      width: 6
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-dast
+    - ROW-dast-charts1
+    type: CHART
+
+  CHART-dast-attack-cat:
+    children: []
+    id: CHART-dast-attack-cat
+    meta:
+      chartId: 9019
+      height: 40
+      sliceName: DAST Attack Category Distribution
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560019
+      width: 6
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-dast
+    - ROW-dast-charts1
+    type: CHART
+
+  ROW-dast-charts2:
+    children:
+    - CHART-dast-trend
+    - CHART-dast-world-map
+    id: ROW-dast-charts2
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-dast
+    type: ROW
+
+  CHART-dast-trend:
+    children: []
+    id: CHART-dast-trend
+    meta:
+      chartId: 9020
+      height: 40
+      sliceName: DAST Trend Analysis
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560020
+      width: 6
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-dast
+    - ROW-dast-charts2
+    type: CHART
+
+  CHART-dast-world-map:
+    children: []
+    id: CHART-dast-world-map
+    meta:
+      chartId: 9022
+      height: 40
+      sliceName: DAST Attack Origin World Map
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560022
+      width: 6
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-dast
+    - ROW-dast-charts2
+    type: CHART
+
+  ROW-dast-charts3:
+    children:
+    - CHART-dast-endpoint
+    id: ROW-dast-charts3
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-dast
+    type: ROW
+
+  CHART-dast-endpoint:
+    children: []
+    id: CHART-dast-endpoint
+    meta:
+      chartId: 9021
+      height: 50
+      sliceName: DAST Endpoint Risk Table
+      uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560021
+      width: 12
+    parents:
+    - ROOT_ID
+    - TABS-appsecops-main
+    - TAB-dast
+    - ROW-dast-charts3
+    type: CHART
+
+  GRID_ID:
+    children: []
+    id: GRID_ID
+    parents:
+    - ROOT_ID
+    type: GRID
+
+published: true
+slug: appsecops
+uuid: d1a2b3c4-e5f6-7891-abcd-ef1234560099
+version: 1.0.0

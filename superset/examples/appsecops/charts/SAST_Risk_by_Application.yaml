@@ -1,0 +1,51 @@
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+cache_timeout: null
+certification_details: null
+certified_by: null
+dataset_uuid: a1b2c3d4-e5f6-7891-abcd-ef1234560001
+description: Risk score per application to identify highest-risk applications
+params:
+  adhoc_filters: []
+  color_scheme: supersetColors
+  datasource: examples__table
+  extra_form_data: {}
+  groupby:
+  - application
+  metrics:
+  - aggregate: null
+    expressionType: SQL
+    hasCustomLabel: true
+    isNew: false
+    label: Risk Score
+    optionName: metric_risk
+    sqlExpression: (SUM(CASE WHEN severity = 'Critical' THEN 10 ELSE 0 END) + SUM(CASE WHEN severity = 'High' THEN 5 ELSE 0 END) + SUM(CASE WHEN severity = 'Medium' THEN 2 ELSE 0 END) + SUM(CASE WHEN severity = 'Low' THEN 1 ELSE 0 END))
+  orientation: vertical
+  rich_tooltip: true
+  row_limit: 20
+  show_legend: false
+  slice_id: 9007
+  sort_bars: true
+  viz_type: echarts_timeseries_bar
+  x_axis_title: Application
+  y_axis_format: SMART_NUMBER
+  y_axis_title: Risk Score
+query_context: null
+slice_name: SAST Risk by Application
+uuid: c1a2b3c4-e5f6-7891-abcd-ef1234560007
+version: 1.0.0
+viz_type: echarts_timeseries_bar

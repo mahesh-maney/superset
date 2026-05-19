@@ -40,7 +40,7 @@ const PageWrapper = styled.div`
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: ${({ theme }) => theme.colors.grayscale.light5};
+  background: ${({ theme }) => theme.colorBgLayout};
 `;
 
 const PageHeader = styled.div`
@@ -49,16 +49,16 @@ const PageHeader = styled.div`
   gap: ${({ theme }) => theme.sizeUnit * 3}px;
   padding: ${({ theme }) => theme.sizeUnit * 4}px
     ${({ theme }) => theme.sizeUnit * 6}px;
-  background: ${({ theme }) => theme.colors.grayscale.light5};
-  border-bottom: 1px solid ${({ theme }) => theme.colors.grayscale.light2};
+  background: ${({ theme }) => theme.colorBgContainer};
+  border-bottom: 1px solid ${({ theme }) => theme.colorBorderSecondary};
   flex-shrink: 0;
 `;
 
 const PageTitle = styled.h2`
   margin: 0;
-  font-size: ${({ theme }) => theme.typography.sizes.l}px;
-  font-weight: ${({ theme }) => theme.typography.weights.bold};
-  color: ${({ theme }) => theme.colors.grayscale.dark2};
+  font-size: ${({ theme }) => theme.fontSizeLG}px;
+  font-weight: ${({ theme }) => theme.fontWeightStrong};
+  color: ${({ theme }) => theme.colorText};
 `;
 
 const PageContent = styled.div`
@@ -70,19 +70,19 @@ const Section = styled.div`
 `;
 
 const SectionTitle = styled.h3`
-  font-size: ${({ theme }) => theme.typography.sizes.m}px;
-  font-weight: ${({ theme }) => theme.typography.weights.bold};
-  color: ${({ theme }) => theme.colors.grayscale.dark1};
+  font-size: ${({ theme }) => theme.fontSize}px;
+  font-weight: ${({ theme }) => theme.fontWeightStrong};
+  color: ${({ theme }) => theme.colorTextSecondary};
   margin: 0 0 ${({ theme }) => theme.sizeUnit * 3}px;
   padding-bottom: ${({ theme }) => theme.sizeUnit * 2}px;
-  border-bottom: 2px solid ${({ theme }) => theme.colors.primary.light4};
+  border-bottom: 2px solid ${({ theme }) => theme.colorPrimaryBorderHover};
 `;
 
 const KVTable = styled.table`
   width: 100%;
   max-width: 800px;
   border-collapse: collapse;
-  background: ${({ theme }) => theme.colors.grayscale.light5};
+  background: ${({ theme }) => theme.colorBgContainer};
   border-radius: ${({ theme }) => theme.borderRadius}px;
   overflow: hidden;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
@@ -92,43 +92,43 @@ const KVTable = styled.table`
 const KVRow = styled.tr<{ 'data-odd': string }>`
   background: ${({ theme, ...rest }) =>
     rest['data-odd'] === 'true'
-      ? theme.colors.grayscale.light4
-      : theme.colors.grayscale.light5};
+      ? theme.colorFillTertiary
+      : theme.colorBgContainer};
 `;
 
 const KVKey = styled.td`
   width: 35%;
   padding: ${({ theme }) => theme.sizeUnit * 3}px
     ${({ theme }) => theme.sizeUnit * 4}px;
-  font-weight: ${({ theme }) => theme.typography.weights.bold};
-  color: ${({ theme }) => theme.colors.grayscale.dark1};
-  border-right: 1px solid ${({ theme }) => theme.colors.grayscale.light2};
+  font-weight: ${({ theme }) => theme.fontWeightStrong};
+  color: ${({ theme }) => theme.colorTextSecondary};
+  border-right: 1px solid ${({ theme }) => theme.colorBorderSecondary};
   vertical-align: top;
-  font-size: ${({ theme }) => theme.typography.sizes.s}px;
+  font-size: ${({ theme }) => theme.fontSizeSM}px;
   word-break: break-word;
 `;
 
 const KVValue = styled.td`
   padding: ${({ theme }) => theme.sizeUnit * 3}px
     ${({ theme }) => theme.sizeUnit * 4}px;
-  color: ${({ theme }) => theme.colors.grayscale.dark2};
-  font-size: ${({ theme }) => theme.typography.sizes.s}px;
+  color: ${({ theme }) => theme.colorText};
+  font-size: ${({ theme }) => theme.fontSizeSM}px;
   word-break: break-word;
 `;
 
 const NullBadge = styled.span`
-  color: ${({ theme }) => theme.colors.grayscale.light1};
+  color: ${({ theme }) => theme.colorTextDisabled};
   font-style: italic;
 `;
 
 const ApiErrorBanner = styled.div`
   padding: ${({ theme }) => theme.sizeUnit * 3}px;
-  background: ${({ theme }) => theme.colors.warning.light2};
-  border: 1px solid ${({ theme }) => theme.colors.warning.base};
+  background: ${({ theme }) => theme.colorWarningBg};
+  border: 1px solid ${({ theme }) => theme.colorWarningBorder};
   border-radius: ${({ theme }) => theme.borderRadius}px;
   margin-bottom: ${({ theme }) => theme.sizeUnit * 4}px;
-  font-size: ${({ theme }) => theme.typography.sizes.s}px;
-  color: ${({ theme }) => theme.colors.grayscale.dark2};
+  font-size: ${({ theme }) => theme.fontSizeSM}px;
+  color: ${({ theme }) => theme.colorText};
 `;
 
 function renderValue(value: unknown): ReactNode {
@@ -246,7 +246,7 @@ export default function RecordDetail() {
             buttonSize="small"
             onClick={handleBack}
           >
-            <Icons.LeftOutlined />
+            <Icons.CaretLeftOutlined />
             {t('Back')}
           </Button>
           <PageTitle>{t('Record Detail')}</PageTitle>
@@ -273,7 +273,7 @@ export default function RecordDetail() {
           onClick={handleBack}
           data-test="record-detail-back-btn"
         >
-          <Icons.LeftOutlined />
+          <Icons.CaretLeftOutlined />
           {t('Back')}
         </Button>
         <PageTitle>
